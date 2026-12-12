@@ -396,7 +396,11 @@ output stays a single self-contained file) — a blank, unreadable or
 unrecognized file simply falls back to no background instead of
 failing. `style=CULTURE` (also accepted by `trunkgraph`/`rosegraph`)
 selects which embedded culture's default `building.png`/`tree.png` set
-to use (eg. `style=basque`); more cultures may be added over time; an
+to use (eg. `style=basque`); available cultures: `african`, `andean`,
+`basque` (default), `chinese`, `csa`, `english`, `french`, `german`,
+`indian`, `irish`, `italian`, `japanese`, `jewish`, `mexican`,
+`moroccan`, `nordic`, `polish`, `royal`, `scottish`, `usa`; more may
+be added over time; an
 explicit `bg=FILE` always overrides this; an unknown/unrecognized
 `style` value silently falls back to the default culture rather than
 failing. Either way the image (its own aspect ratio preserved) is
