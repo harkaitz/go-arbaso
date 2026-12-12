@@ -7,7 +7,6 @@
 arbaso \- Command line local family tree maintenance and report
 generation tool.
 .SH SYNOPSIS
-.IP
 .nf
 \f[C]
 arbaso\ [CONFIG_OPTIONS...]\ OPERATIONS...
@@ -133,6 +132,7 @@ relatedness:[DEPTH]\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ Print\ the\ kinship\ coeff
 relationship:[DEPTH]\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ Print\ how\ the\ first\ and\ last\ selected\ individuals\ are\ related.
 researchfile:[DEPTH,o=FILE,prune=BOOL]\ :\ Generate/update\ a\ research\ file\ silencing\ warnings/research\ per\ individual.
 aliases\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ List\ the\ individual\ aliases\ defined\ in\ the\ config\ file\[aq]s\ "Aliases"\ (name\ =\ id,\ with\ the\ resolved\ individual\ if\ found).
+styles\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ List\ the\ embedded\ styles\ (cultures\ usable\ with\ `style=CULTURE`)\ with\ the\ description\ from\ each\ `style/CULTURE/description.txt`.\ Needs\ no\ GEDCOM\ file.
 audit:[kinds=LIST,list=KIND,v=BOOL]\ :\ Report\ data\ completeness\ (portraits,\ sources,\ notes,\ marriage\ dates,\ birth/death\ dates/places)\ over\ the\ selection,\ or\ the\ whole\ file\ if\ nothing\ was\ selected.\ See\ "THE\ audit\ OPERATION"\ below.
 \f[]
 .fi
@@ -475,10 +475,15 @@ simply falls back to no background instead of failing.
 \f[C]style=CULTURE\f[] (also accepted by
 \f[C]trunkgraph\f[]/\f[C]rosegraph\f[]) selects which embedded culture's
 default \f[C]building.png\f[]/\f[C]tree.png\f[] set to use (eg.
-\f[C]style=basque\f[]); more cultures may be added over time; an
-explicit \f[C]bg=FILE\f[] always overrides this; an unknown/unrecognized
-\f[C]style\f[] value silently falls back to the default culture rather
-than failing.
+\f[C]style=basque\f[]); available cultures: \f[C]african\f[],
+\f[C]andean\f[], \f[C]basque\f[] (default), \f[C]chinese\f[],
+\f[C]csa\f[], \f[C]english\f[], \f[C]french\f[], \f[C]german\f[],
+\f[C]indian\f[], \f[C]irish\f[], \f[C]italian\f[], \f[C]japanese\f[],
+\f[C]jewish\f[], \f[C]mexican\f[], \f[C]moroccan\f[], \f[C]nordic\f[],
+\f[C]polish\f[], \f[C]royal\f[], \f[C]scottish\f[], \f[C]usa\f[]; more
+may be added over time; an explicit \f[C]bg=FILE\f[] always overrides
+this; an unknown/unrecognized \f[C]style\f[] value silently falls back
+to the default culture rather than failing.
 Either way the image (its own aspect ratio preserved) is
 .PP
 scaled to exactly fill the chart's height and horizontally centered; an

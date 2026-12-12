@@ -107,6 +107,7 @@ the warning/research code listings themselves are only printed by
     relationship:[DEPTH]               : Print how the first and last selected individuals are related.
     researchfile:[DEPTH,o=FILE,prune=BOOL] : Generate/update a research file silencing warnings/research per individual.
     aliases                            : List the individual aliases defined in the config file's "Aliases" (name = id, with the resolved individual if found).
+    styles                             : List the embedded styles (cultures usable with `style=CULTURE`) with the description from each `style/CULTURE/description.txt`. Needs no GEDCOM file.
     audit:[kinds=LIST,list=KIND,v=BOOL] : Report data completeness (portraits, sources, notes, marriage dates, birth/death dates/places) over the selection, or the whole file if nothing was selected. See "THE audit OPERATION" below.
 
 If the command line has no `select` operation at all, the list starts

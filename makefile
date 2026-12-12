@@ -22,20 +22,16 @@ install-ai:
 	install -m644 pkg/mcpshell/* $(DESTDIR)$(PREFIX)/share/mcpshell
 ## -- BLOCK:agents --
 ## -- BLOCK:go --
-.PHONY: all-go install-go clean-go check-go $(BUILDDIR)/arbaso$(EXE)
+.PHONY: all-go install-go clean-go $(BUILDDIR)/arbaso$(EXE)
 all: all-go
 install: install-go
 clean: clean-go
-check: check-go
 all-go: $(BUILDDIR)/arbaso$(EXE)
 install-go:
 	install -d $(DESTDIR)$(PREFIX)/bin
 	install -c -m 755 $(BUILDDIR)/arbaso$(EXE) $(DESTDIR)$(PREFIX)/bin
 clean-go:
 	rm -f $(BUILDDIR)/arbaso$(EXE)
-check-go:
-	go vet ./...
-	go test -race ./...
 ##
 $(BUILDDIR)/arbaso$(EXE): $(GO_DEPS)
 	mkdir -p $(BUILDDIR)

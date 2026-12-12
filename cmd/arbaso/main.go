@@ -32,6 +32,7 @@ Access to your genealogic database, arbaso(1) manpage for full documentation.
   familysearch:[KEY=VAL,...] : Download a family tree from FamilySearch as GEDCOM.
   aliases                    : List the individual aliases defined in the config file ("Aliases").
   audit:[kinds=LIST,list=KIND,v=BOOL] : Report data completeness (portraits, sources, notes, marriage dates, etc) over the selection, or the whole file if nothing was selected.
+  styles                     : List the embedded styles (cultures usable with style=CULTURE) and their descriptions.
   help                       : Print warning and research codes.
 
 Graph options: o=FILE,color=MODE,title=T,subtitle=S,ratio=R
@@ -43,7 +44,7 @@ var operationNames = []string{
 	"select", "summary", "sources", "tree", "fan", "pedigree", "trunkgraph",
 	"rosegraph", "template", "warnings", "research", "inbreeding",
 	"completeness", "relatedness", "relationship", "researchfile",
-	"familysearch", "aliases", "help",
+	"familysearch", "aliases", "styles", "help",
 }
 
 const bashCompletionScriptTmpl string = `# arbaso bash completion. Install with:
@@ -149,6 +150,25 @@ func main() {
 	if bashCompFlag {
 		fmt.Printf(bashCompletionScriptTmpl, bashCompletionWords())
 		return
+	}
+
+	// "styles" needs neither a GEDCOM nor a config file.
+	if len(args) > 0 {
+		rest := args[:0:0]
+		for _, arg := range args {
+			if cmd, _, _ := strings.Cut(arg, ":"); cmd == "styles" {
+				err = listStyles()
+				if err != nil {
+					return
+				}
+				continue
+			}
+			rest = append(rest, arg)
+		}
+		if len(rest) == 0 {
+			return
+		}
+		args = rest
 	}
 
 	// Defaults from the shared ARBASO_GEDFILE / ARBASO_CONFIG environment.

@@ -2,7 +2,9 @@ package main
 
 import (
 	"embed"
+	"fmt"
 	"io/fs"
+	"strings"
 
 	"github.com/harkaitz/go-arbaso"
 )
@@ -13,6 +15,22 @@ import (
 //
 //go:embed style
 var styleFS embed.FS
+
+// listStyles prints each embedded style with its description.txt.
+func listStyles() error {
+	entries, err := styleFS.ReadDir("style")
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
+		desc, _ := styleFS.ReadFile("style/" + e.Name() + "/description.txt")
+		fmt.Printf("%-10s %s\n", e.Name(), strings.TrimSpace(string(desc)))
+	}
+	return nil
+}
 
 func init() {
 	sub, err := fs.Sub(styleFS, "style")
