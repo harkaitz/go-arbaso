@@ -47,8 +47,8 @@ arbaso -c domingo_ezama_aguirre.json \
 
 #+begin_src bash :session a1 :results graphics file
 arbaso -c carlos_ii.json \
-       pedigree:7,title='Carlos II',subtitle='House of Habsburg - Inbreeding graph',color=inbreeding,o=img/carlos_ii_inbred.svg \
-    | org-topng carlos_ii_inbred
+       pedigree:7,title='Carlos II',subtitle='House of Habsburg - Inbreeding graph',bg=none,color=inbreeding,o=img/carlos_ii_inbred.svg \
+    | org-topng -w 1500 carlos_ii_inbred
 #+end_src
 
 #+RESULTS:
@@ -62,7 +62,7 @@ arbaso -c josefa_arrizavalaga_querejeta.json \
        select:=Josefa    \
        select:=Barbarosa \
        rosegraph:color=gender,o=img/josefa_rose.svg \
-    | org-topng josefa_rose
+    | org-topng -w 1500 josefa_rose
 #+end_src
 
 #+RESULTS:

@@ -54,19 +54,63 @@ GEDCOM files/configs checked into that directory.
 come from `domingo_ezama_aguirre.json`'s `"FamilySearch"` section —
 see `arbaso.1.md`, "SYNCHRONIZATION" and "CONFIGURATION FILE".)
 
-### 2. Graph generation: `fan` — ancestor fan chart, colored by birth town
+### 2. Graph generation
 
-    $ arbaso -c domingo_ezama_aguirre.json select:PWRK-J2L fan:10,o=domingo_ezama_aguirre_towns.svg,color=town
+All the charts below (and the commands that produced them) are also
+in `examples/notebook.org`, which doubles as a runnable, re-executable
+log of these examples (org-babel re-runs each `arbaso` command and
+regenerates the PNG/SVG output in place).
 
-See [`examples/domingo_ezama_aguirre_towns.svg`](examples/img/domingo_ezama_aguirre_towns.svg)
-for the same chart generated from this repository's own example data.
+#### `fan`: ancestor fan chart, colored by birth town
 
-Besides `fan`, `arbaso.1.md`'s "GRAPH GENERATION" section also covers
-`pedigree` (hourglass-style ancestor tree), `trunkgraph` (converging
-chains to a shared ancestor) and `rosegraph` (same idea, "rose"
-layout), all with background images, per-individual color modes
-(`town`, `sources`, `warnings`, `gender`, ...) and title/subtitle
-support.
+    $ arbaso -c domingo_ezama_aguirre.json \
+             fan:10,o=img/domingo_fan10_town.svg,color=town,ratio=7:4,title='Domingo Ezama Aguirre',subtitle=Jatorriak
+
+![Domingo Ezama Aguirre's ancestor fan, colored by birth town](examples/img/domingo_fan10_town.svg)
+
+Each wedge is a known ancestor, 10 generations back; same-color
+wedges share a birth town, so geographic clusters (and migration
+between them, generation by generation) jump out immediately — far
+more directly than scanning a flat list of place names ever would.
+
+#### `fan`: same chart, colored by `siblings`/`warnings` (research progress)
+
+`color=MODE` isn't just for places: `siblings` and `warnings` turn
+the very same fan into a research-progress heatmap instead —
+greener wedges mean more siblings found / fewer data-inconsistency
+warnings raised for that ancestor, redder wedges flag ancestors
+worth digging into further.
+
+    $ arbaso -c domingo_ezama_aguirre.json fan:10,color=siblings,ratio=75:40,o=img/domingo_fan10_siblings.svg
+
+![Same fan, colored by how many siblings are known per ancestor](examples/img/domingo_fan10_siblings.svg)
+
+    $ arbaso -c domingo_ezama_aguirre.json fan:10,color=warnings,ratio=75:40,o=img/domingo_fan10_warnings.svg
+
+![Same fan, colored by how many data-inconsistency warnings each ancestor raises](examples/img/domingo_fan10_warnings.svg)
+
+#### `rosegraph`: connecting two individuals through their common ancestor
+
+    $ arbaso -c josefa_arrizavalaga_querejeta.json \
+             select:=Josefa select:=Barbarosa \
+             rosegraph:color=gender,o=img/josefa_rose.svg
+
+![Rose chart connecting two individuals through their shared ancestor, colored by gender](examples/img/josefa_rose.png)
+
+Unlike `fan`/`pedigree` (which always expand one individual's own
+ancestry), `rosegraph` instead draws the two separate lineages of
+*any two* selected individuals converging on whichever common
+ancestor they actually share — handy for visualizing exactly how two
+people in the tree are related (see `relationship` below for the
+same question answered as text).
+
+Besides `fan`/`rosegraph` above, `arbaso.1.md`'s "GRAPH GENERATION"
+section also covers `pedigree` (hourglass-style ancestor tree,
+used in "Historical research" below) and `trunkgraph` (converging
+chains to a shared ancestor, similar idea to `rosegraph` but as a
+straight "tree trunk" shape), all with background images,
+per-individual color modes (`town`, `sources`, `warnings`, `gender`,
+...) and title/subtitle support.
 
 ### 3. Analysis
 
@@ -187,6 +231,80 @@ section: `template` (text/report templates), `inbreeding`,
 `completeness`, `relatedness`, `research`, `researchfile` (the
 per-individual research-notes file) and `audit` (data-completeness
 report over the whole tree or a selection).
+
+## Historical research
+
+Graph generation and analysis combine well for historical research:
+a `pedigree` chart colored by `inbreeding` makes a famously inbred
+lineage visible at a glance, while `inbreeding`/`summary`/`warnings`
+back it up with hard numbers.
+
+**Carlos II of Spain**, last Habsburg king of Spain, is the textbook
+case: centuries of Habsburg/Habsburg and Habsburg/Trastámara
+intermarriage (meant to keep thrones and territory within the
+family) left him with severe health problems and no surviving
+children, ending the Spanish Habsburg line.
+
+    arbaso -c carlos_ii.json \
+           pedigree:7,title='Carlos II',subtitle='House of Habsburg - Inbreeding graph',color=inbreeding,o=carlos_ii_inbred.svg
+
+![Carlos II of Spain, pedigree colored by inbreeding coefficient](examples/img/carlos_ii_inbred.png)
+
+#### `summary`
+
+    $ arbaso -c carlos_ii.json summary
+
+    Carlos de España
+    FSID:  PHYZ-MZ5
+    Sex:   M
+    Born:  6 listopada 1661 r., Madrid, Hiszpania
+    Died:  1 Nov 1700, Madrid, Madrid, España
+    Buri:  Real Sitio de San Lorenzo de El Escorial San Lorenzo de El Escorial, Provincia de Madrid, Madrid, Spain
+    Family:
+      * Carlos de España (1661-1700, Madrid) [PHYZ-MZ5]
+        Mariana de Neoburgo (1667-1740, Schloss Benrath) [G7Y3-5YS]
+      Marr:  4 de mayo de 1690, Valladolid, Valladolid, Castilla y León, España
+      * Carlos de España (1661-1700, Madrid) [PHYZ-MZ5]
+        Marie-Louise d'Orléans (1662-1689, Paris) [PHLB-SS6]
+      Marr:  31 de agosto de 1679, Francia
+    Parents:
+        Felipe De Habsbourg D' Espagne (1605-1665, Valladolid) [LJLR-Z1Q]
+        Maria Anna von Österreich (1634-1696, Wien) [LZ6B-LST]
+      Marr:  7 de octubre de 1649, Navalcarnero, Madrid, España
+      *   Carlos de España (1661-1700, Madrid) [PHYZ-MZ5]
+
+His own parents (Felipe IV and Mariana of Austria) were uncle and
+niece — one of several repeated close family marriages up his
+lineage.
+
+#### `inbreeding`: a single number telling the whole story
+
+    $ arbaso -c carlos_ii.json inbreeding
+
+    Carlos de España (1661-1700, Madrid) [PHYZ-MZ5]: F = 24.8668% (0.248668)
+
+An inbreeding coefficient (`F`) this high — close to what full
+siblings' own children would have (25%) — is extraordinary for a
+single individual several generations removed from any one shared
+ancestor; it reflects just how small and closed the pool of
+intermarrying Habsburg/Spanish/Austrian royals had become by his
+generation.
+
+#### `warnings`: data quality issues surface real historical patterns too
+
+    $ arbaso -c carlos_ii.json warnings:12
+
+    W Carlos de España (1661-1700, Madrid) [PHYZ-MZ5]: analyzed 773 ancestors
+    W[9] Felipe De Habsbourg D' Espagne (1605-1665, Valladolid) [LJLR-Z1Q]: has a 29 year age gap with spouse Maria Anna von Österreich
+    W[8] Felipe De Habsbourg D' Espagne (1605-1665, Valladolid) [LJLR-Z1Q]: was only 10 years old when getting married
+    W[8] Élisabeth de France (1602-1644, Fontainebleau) [GXVZ-PZT]: was only 13 years old when getting married
+    ...
+
+Here these "warnings" aren't data-entry mistakes to fix: they're
+genuine historical facts about royal marriage customs of the era
+(child betrothals/marriages, large spouse age gaps) surfacing
+automatically from the same data-quality checks meant to catch
+typos in a regular family tree.
 
 ## Quick start
 
