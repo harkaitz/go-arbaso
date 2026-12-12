@@ -1,0 +1,70 @@
+SELF;Domingo;Ezama Aguirre;*1896, Errezil;PWRK-J2L
+C1;José Julian;Ezama Macazaga;*1930, Irun;PCWX-ZZ3
+C2;Eugenio;Ezama Macazaga;1935-2025, Irun;PWFT-PCX
+F;Valerio;Ezama Galarraga;*1864, Errezil;PWBL-Y6B
+FF;Jose Bernardo;Ezama Sasiain;*1827, Errezil;GR1M-K3P
+FFF;Juan Ygnacio;Ezama Texeria;1787-1850, Errezil;GRBP-THR
+FFFF;Francisco Ignacio;Ezama Aguirreche;1751-1822, Errezil;GRBJ-11Q
+FFFFF;Juan Antonio;Ezama Eceiza;*1712, Errezil;LHP3-ZNR
+FFFFM;Ana Bautista;Aguirreche Ayerza;;KJWJ-ZTX
+FFFM;Maria Cathalina;Texeria, Arsuaga;1761-1813, Errezil;G46T-PRD
+FFFMF;Juan Baptista;Texeria, Yrigoien;*1717, Errezil;G46V-JJ1
+FFFMM;Manuela;Arsuaga, Olazabal;1722-1814, Azpeitia;G46V-V2L
+FFM;Mª Micaela;Sasiain Yza;1796-1872, Gaínza;GQ7V-H96
+FFMF;Miguel Antonio;Sasiain Gorostidi;*1754, Gainza;GRB5-QVQ
+FFMFF;Joseph Policarpo;Sasiain Araneta;*1728, Gainza;MWGL-38Y
+FFMFM;María Juaquina;Gorostidi Eguzquiza;*1736, Abaltzisketa;MWGL-3DL
+FFMM;Maria Ygnacia;Yza Sarasola;*1764, Altzaga;MWGL-3Z5
+FFMMF;Joseph Antonio;Iza;*1734, Altzaga;KZD2-M78
+FFMMM;María Clara;Sarasola Argaya;1741-1814, Altzaga;GXLV-LZV
+FM;Ana Josefa;Galarraga Aguirreche;*1833, Errezil;GR16-V8T
+FMF;Martin;Galarraga Eizmendi;1787-1873, Errezil;GN9M-Z2X
+FMFF;Jacinto;Galarraga Alcelay;1755-1819, Bidegoyan;GT7T-W3N
+FMFFF;Martin;Galarraga Loinaz;1728-1812, Goiaz;P4W2-VK6
+FMFFM;Gracia;Alzelay Arzanegui;1724-1794, Errezil;P4WL-VYV
+FMFM;María Antonia;Eizmendi Albisu;*1754, Errezil;GSST-NHF
+FMFMF;Juan Thomas Manuel;Aizmendi Caminos;*1724, Errezil;GSST-MXB
+FMFMM;Maria Josepha;Albisu Arzalluz;*1730, Errezil;GTRW-JQF
+FMM;Micaela Antonia;Aguirreche Urdalleta;1794-1872, Errezil;GN9M-C99
+FMMF;Jose Lorenzo;Aguerreche Azpillaga;1751-1826, Errezil;GHT8-YLM
+FMMFF;Agustín;Aguirreche Echenagusia;1716-1772, Errezil;L26K-PCC
+FMMFM;Ana Josefa;Azpillaga Rezola;1728-1796, Errezil;L26K-P8P
+FMMM;Ana Mª Pascuala;Urdalleta Eceiza;1753-1830, Errezil;LRKF-Q2Q
+FMMMF;Pedro Ygnacio;Urdalleta Albissu;1708-1788, Errezil;LRKZ-6X2
+FMMMM;Magdalena;Ezeiza Yturralde;1712-1792, Errezil;LRKC-BKC
+M;Venancia;Aguirre Cincunegui;*1865, Errezil;PWBL-1KC
+MF;Juan Victor;Aguirre Larrumbe;1832-1893, Errezil;GPH4-XXF
+MFF;Manuel Jose;Aguirre Aramendi;1800-1862, Errezil;GPH4-8W5
+MFFF;Manuel;Aguirre Arruti;*1753, Errezil;GPH4-V77
+MFFFF;Francisco;Aguirre Aramendi;*1733, Errezil;GKZF-7S1
+MFFFM;Theresa;Arruti Ybarbia;*1731, Errezil;GKZX-YGF
+MFFM;Maria Antonia;Aramendi Eizmendi;1768-1852, Errezil;GPH4-B1W
+MFFMF;Euxenio;Aramendi Ydiaquez;1735-1802, Errezil;GSCZ-KTH
+MFFMM;Cathalina Conceta;Eizmendi Trecu;1736-1805, Errezil;LTDQ-GHK
+MFM;Francisca Paula;Larrumbe Galarraga;1797-1870, Hernialde;G2NV-MG9
+MFMF;Angel Cosme Damian;Larrumbe Montes;1762-1810, Hernialde;M4ZM-X8C
+MFMFF;Juan Basilio;Larrumbe Goicoechea;1721-1780, Belauntza;G2JM-4Z4
+MFMFM;María Anttonia;Montes Yrarzabal;1726-1772, Hernialde;G2JM-ZM1
+MFMM;Josepha Antonia;Galarraga Leiaristi;1761-1839, Belauntza;KJ49-X9S
+MFMMF;Martin,;Galarraga, Otamendi Asurzia;*1724, Belauntza;GHPF-DBL
+MFMMM;Maria Bauptista;Leyarizti Zaldua;*1723, Zizurkil;GHPF-6XF
+MM;Francisca Antonia;Cincunegui Urdapilleta;1844-1867, Errezil;GPH4-8P7
+MMF;Miguel Ygnacio;Cincunegui Argote;1800-1877, Errezil;GRCD-MV8
+MMFF;Joseph Antonio;Cincunegui Yzaguirre;*1771, Errezil;GNMC-QLF
+MMFFF;Miguel Joseph;Cincunegui Aguinagalde;*1736, Errezil;GNMC-HGT
+MMFFM;Michaela;Yzaguirre Arruti;*1736, Errezil;GNMC-WNK
+MMFM;Cathalina Antonia;Argote Olazabal;1770-1831, Asteasu;GNMC-QLP
+MMFMF;Francisco Antonio;Agote Galdos;*1741, Asteasu;GYKW-1Z5
+MMFMM;Francisca Antonia;Olazaval Aguirresarobe;*1745, Aia;GPN4-TLL
+MMM;Josefa;Urdapilleta Elustondo;*1804, Beizama;GKTT-VNJ
+MMMF;Francisco Ignacio;Urdapilleta Berasiartu;*1767, Goiaz;GKTT-KSN
+MMMFF;Thomas Ygnacio;Urdapilleta Arsuaga;*1730, Goiaz;GR82-V2G
+MMMFM;Ana Maria;Berasiartu Elustondo;*1726, San Bartolomé;G42D-DWQ
+MMMM;Serafina;Elustondo Gurruchaga;1770-1840, Beizama;GKTT-CRJ
+MMMMF;Andres;Elustondo Uranga;*1736, Beizama;KHN1-PK4
+MMMMM;Serafina;Gurruchaga Corta;*1735, Azpeitia;G72R-PX1
+S1;Juan Eugenio;Ezama Aguirre;*1888;PW18-XPG
+S2;Maria Prudencia;Ezama Aguirre;*1891, Errezil;PW1D-ZNY
+S3;Ysabel;Ezama Aguirre;*1894, Errezil;PHT5-CDQ
+S4;Domingo;Ezama Aguirre;*1896, Errezil;PWRK-J2L
+S5;Jose Bernardo;Ezama Aguirre;*1898, Errezil;PHT5-DLV

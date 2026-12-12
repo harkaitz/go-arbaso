@@ -1,0 +1,20 @@
+Domingo Ezama Aguirre
+FSID:  PWRK-J2L
+Sex:   M
+Born:  26 de marzo de 1896, Errezil, Gipuzkoa, Basque Country
+Chr:   26 de marzo de 1896, Errezil, Gipuzkoa, Basque Country
+Research: r=6
+Family:
+  * Domingo Ezama Aguirre (*1896, Errezil) [PWRK-J2L]
+    Sebastiana Macazaga Buenechea (*1897, Zestoa) [PWR2-32N]
+      José Julian Ezama Macazaga (*1930, Irun) [PCWX-ZZ3]
+      Eugenio Ezama Macazaga (1935-2025, Irun) [PWFT-PCX]
+Parents:
+    Valerio Ezama Galarraga (*1864, Errezil) [PWBL-Y6B]
+    Venancia Aguirre Cincunegui (*1865, Errezil) [PWBL-1KC]
+  Marr:  14 Feb 1888, Errezil, Gipuzkoa, Basque Country
+      Ysabel Ezama Aguirre (*1894, Errezil) [PHT5-CDQ]
+      Jose Bernardo Ezama Aguirre (*1898, Errezil) [PHT5-DLV]
+      Juan Eugenio Ezama Aguirre (*1888) [PW18-XPG]
+      Maria Prudencia Ezama Aguirre (*1891, Errezil) [PW1D-ZNY]
+  *   Domingo Ezama Aguirre (*1896, Errezil) [PWRK-J2L]

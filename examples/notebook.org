@@ -1,0 +1,180 @@
+* My family tree.
+
+** 1. Synchronization
+
+Growing/updating the GEDCOM file straight from FamilySearch (see
+=arbaso.1.md=, "SYNCHRONIZATION", for the full =familysearch=
+operation reference, credentials and the config file's
+=\"FamilySearch\"= section).
+
+#+begin_src bash :eval no
+arbaso -c domingo_ezama_aguirre.json familysearch
+#+end_src
+
+** 2. Graph generation
+
+*** Fan graph - By town/siblings/warnings
+
+#+begin_src bash :session a1 :results graphics file
+arbaso -c domingo_ezama_aguirre.json \
+       fan:10,o=img/domingo_fan10_town.svg,color=town,ratio=7:4,title='Domingo Ezama Aguirre',subtitle=Jatorriak \
+       | org-topng -w 512 domingo_fan10_town
+#+end_src
+
+#+RESULTS:
+[[file:img/domingo_fan10_town.png]]
+bash: syntax error near unexpected token `|']]
+
+#+begin_src bash :session a1 :results graphics file
+arbaso -c domingo_ezama_aguirre.json \
+       fan:10,color=siblings,ratio=75:40,o=img/domingo_fan10_siblings.svg \
+       | org-topng domingo_fan10_siblings
+#+end_src
+
+#+RESULTS:
+[[file:img/domingo_fan10_siblings.png]]
+
+#+begin_src bash :session a1 :results graphics file
+arbaso -c domingo_ezama_aguirre.json \
+       fan:10,color=warnings,ratio=75:40,o=img/domingo_fan10_warnings.svg \
+    | org-topng domingo_fan10_warnings
+#+end_src
+
+#+RESULTS:
+[[file:img/domingo_fan10_warnings.png]]
+
+*** pedigree graph
+
+#+begin_src bash :session a1 :results graphics file
+arbaso -c carlos_ii.json \
+       pedigree:7,title='Carlos II',subtitle='House of Habsburg - Inbreeding graph',color=inbreeding,o=img/carlos_ii_inbred.svg \
+    | org-topng carlos_ii_inbred
+#+end_src
+
+#+RESULTS:
+[[file:img/carlos_ii_inbred.png]]
+
+
+*** Rosegraph
+
+#+begin_src bash :session a1 :results graphics file
+arbaso -c josefa_arrizavalaga_querejeta.json \
+       select:=Josefa    \
+       select:=Barbarosa \
+       rosegraph:color=gender,o=img/josefa_rose.svg \
+    | org-topng josefa_rose
+#+end_src
+
+#+RESULTS:
+[[file:img/josefa_rose.png]]
+
+** 3. Analysis
+
+*** Domingo Ezama Agirre
+
+Show the summary.
+
+#+begin_src bash :session a1 :results verbatim
+arbaso -c domingo_ezama_aguirre.json summary
+#+end_src
+
+#+RESULTS:
+#+begin_example
+Domingo Ezama Aguirre
+FSID:  PWRK-J2L
+Sex:   M
+Born:  26 de marzo de 1896, Errezil, Gipuzkoa, Basque Country
+Chr:   26 de marzo de 1896, Errezil, Gipuzkoa, Basque Country
+Research: r=6
+Family:
+  ,* Domingo Ezama Aguirre (*1896, Errezil) [PWRK-J2L]
+    Sebastiana Macazaga Buenechea (*1897, Zestoa) [PWR2-32N]
+      José Julian Ezama Macazaga (*1930, Irun) [PCWX-ZZ3]
+      Eugenio Ezama Macazaga (1935-2025, Irun) [PWFT-PCX]
+Parents:
+    Valerio Ezama Galarraga (*1864, Errezil) [PWBL-Y6B]
+    Venancia Aguirre Cincunegui (*1865, Errezil) [PWBL-1KC]
+  Marr:  14 Feb 1888, Errezil, Gipuzkoa, Basque Country
+      Ysabel Ezama Aguirre (*1894, Errezil) [PHT5-CDQ]
+      Jose Bernardo Ezama Aguirre (*1898, Errezil) [PHT5-DLV]
+      Juan Eugenio Ezama Aguirre (*1888) [PW18-XPG]
+      Maria Prudencia Ezama Aguirre (*1891, Errezil) [PW1D-ZNY]
+  ,*   Domingo Ezama Aguirre (*1896, Errezil) [PWRK-J2L]
+#+end_example
+
+Show a flat CSV tree (3 generations of ancestors + children/siblings).
+
+#+begin_src bash :session a1 :results verbatim
+arbaso -c domingo_ezama_aguirre.json tree:3
+#+end_src
+
+#+RESULTS:
+#+begin_example
+SELF;Domingo;Ezama Aguirre;*1896, Errezil;PWRK-J2L
+C1;José Julian;Ezama Macazaga;*1930, Irun;PCWX-ZZ3
+C2;Eugenio;Ezama Macazaga;1935-2025, Irun;PWFT-PCX
+F;Valerio;Ezama Galarraga;*1864, Errezil;PWBL-Y6B
+FF;Jose Bernardo;Ezama Sasiain;*1827, Errezil;GR1M-K3P
+FFF;Juan Ygnacio;Ezama Texeria;1787-1850, Errezil;GRBP-THR
+FFM;Mª Micaela;Sasiain Yza;1796-1872, Gaínza;GQ7V-H96
+FM;Ana Josefa;Galarraga Aguirreche;*1833, Errezil;GR16-V8T
+FMF;Martin;Galarraga Eizmendi;1787-1873, Errezil;GN9M-Z2X
+FMM;Micaela Antonia;Aguirreche Urdalleta;1794-1872, Errezil;GN9M-C99
+M;Venancia;Aguirre Cincunegui;*1865, Errezil;PWBL-1KC
+MF;Juan Victor;Aguirre Larrumbe;1832-1893, Errezil;GPH4-XXF
+MFF;Manuel Jose;Aguirre Aramendi;1800-1862, Errezil;GPH4-8W5
+MFM;Francisca Paula;Larrumbe Galarraga;1797-1870, Hernialde;G2NV-MG9
+MM;Francisca Antonia;Cincunegui Urdapilleta;1844-1867, Errezil;GPH4-8P7
+MMF;Miguel Ygnacio;Cincunegui Argote;1800-1877, Errezil;GRCD-MV8
+MMM;Josefa;Urdapilleta Elustondo;*1804, Beizama;GKTT-VNJ
+S1;Juan Eugenio;Ezama Aguirre;*1888;PW18-XPG
+S2;Maria Prudencia;Ezama Aguirre;*1891, Errezil;PW1D-ZNY
+S3;Ysabel;Ezama Aguirre;*1894, Errezil;PHT5-CDQ
+S4;Domingo;Ezama Aguirre;*1896, Errezil;PWRK-J2L
+S5;Jose Bernardo;Ezama Aguirre;*1898, Errezil;PHT5-DLV
+#+end_example
+
+Show data-inconsistency report, 13 generations of ancestors.
+
+#+begin_src bash :session a1 :results verbatim
+arbaso -c domingo_ezama_aguirre.json warnings:13
+#+end_src
+
+#+RESULTS:
+: W Domingo Ezama Aguirre (*1896, Errezil) [PWRK-J2L]: analyzed 1265 ancestors
+: W[3] Sancho Martinez Albanir (*1515, El Bonillo) [9DY5-Y9L]: was only 5 years old (father) when Maria Martinez Albanir was born
+: W[7] Sancho Martinez Albanir (*1515, El Bonillo) [9DY5-Y9L]: married (1510) before being born (1515)
+: W[9] Sancho Martinez Albanir (*1515, El Bonillo) [9DY5-Y9L]: has a 28 year age gap with spouse Catalina Sanchez
+: W[8] Catalina Sanchez (*1487, Spain) [9DY5-RFY]: was only 13 years old when getting married
+: W[11] Maria Eleyzalde (*1526, Tolosa) [GPHN-PSY]: had children spanning 26 years (1549 to 1575)
+
+*** Josefa Arrizabalaga
+
+Relationship with Carlos III "The noble".
+
+#+begin_src bash :session a1 :results verbatim
+arbaso -c josefa_arrizavalaga_querejeta.json select':PWR2-H2S' select':LHVL-VZ4' relationship
+#+end_src
+
+#+RESULTS:
+#+begin_example
+Josefa Arrizabalaga Querejeta and Carlos III «el Noble» Navarra: Carlos III «el Noble» Navarra is Josefa Arrizabalaga Querejeta's great-great-great-great-great-great-great-great-great-great-great-great-great-great-grandparent
+  common ancestor: Carlos III «el Noble» Navarra (LHVL-VZ4), 16 generations from Josefa Arrizabalaga Querejeta, 0 generations from Carlos III «el Noble» Navarra
+  Josefa Arrizabalaga Querejeta (*1905, Zestoa) [PWR2-H2S]
+  -> Jose Ramon Arrizabalaga Unanue (*1877, Aizarnazabal) [PW16-84V]
+  -> Jose Manuel Arrizabalaga Oliden (*1849, Aizarnazabal) [P43V-TBV]
+  -> Jose Maria Arrizabalaga Echezarreta (1805-1883, Aizarnazabal) [P43V-GSL]
+  -> Josef Ygnacio Arrizabalaga Berachotegui (1747-1816, Azkoitia) [P449-Y5N]
+  -> Josepha Cathalina Berasategui Errasquin (*1724, Azpeitia) [KZGB-FD6]
+  -> Martin Berasategui, Berunça Sagasti (1684-1751, Gipuzkoa) [GW83-H9T]
+  -> ANTONIA BERUNZASAGASTI LAZCANO (1658-1721, Zegama) [GWFV-ZQJ]
+  -> Mariandres Lazcano Lece (1627-1689, San Martín) [K8NQ-4NP]
+  -> Domingo, Lazcano Iturburu, Arrieta (1581-1666, San Martín) [LY3H-QJS]
+  -> Domingo Lazcano Yturburu Mendalde (1560-1635, Zegama) [GX49-ZSS]
+  -> Pedro Lazcano Yturburu Gorospe (*1521) [GXD3-LFT]
+  -> Domingo Lazcano Yturburu Cabrera (*1505, Zegama) [GXD4-JFW]
+  -> Bernardino Lazcano Zuñiga (1470-1522) [GKWN-MWR]
+  -> Leonor Zúñiga Navarra (1420-1489) [L7R9-75N]
+  -> Juana Navarra Esparza (1395-1455) [G7RF-Y3L]
+  -> Carlos III «el Noble» Navarra (1361-1425, Mantes-la-Jolie) [LHVL-VZ4]
+#+end_example

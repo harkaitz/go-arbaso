@@ -1,0 +1,13 @@
+
+*.edn
+## -- BLOCK:make-h --
+*~
+## -- BLOCK:make-h --
+## -- BLOCK:agents --
+## -- BLOCK:agents --
+## -- BLOCK:go --
+.build/*
+.releases/*
+## -- BLOCK:go --
+## -- BLOCK:man --
+## -- BLOCK:man --

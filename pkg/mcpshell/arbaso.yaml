@@ -1,0 +1,82 @@
+mcp:
+  description: |
+    MCPShell tools for go-arbaso's `arbaso` CLI: explore GEDCOM
+    genealogy files (select individuals, print summaries/trees,
+    warnings and pending research tasks). The `familysearch` operation
+    (network login + credentials) is intentionally NOT exposed here.
+
+    Before using these tools, read the `arbaso(1)` manpage
+    (`arbaso.1.md` in the go-arbaso repository) for the full
+    `select`/relative-path syntax, operation arguments, warning/
+    research codes and the `arbaso.json` configuration file format —
+    call `arbaso_help` first (or read the manpage directly if
+    available) rather than guessing operation syntax.
+  run:
+    shell: bash
+  tools:
+    - name: "arbaso_run"
+      description: |
+        Run one or more read-only `arbaso` operations (space-separated)
+        against a GEDCOM file, via
+        `arbaso -i GEDCOM_FILE [-c CONFIG_FILE] OPERATIONS...`.
+        Operations are applied in order, left to right, on a list of
+        individuals built incrementally by `select`. Supported
+        operations: `select:CRITERIA`, `summary`, `tree:[DEPTH,STYLE]`,
+        `warnings:[DEPTH]`, `research:[DEPTH]`, `inbreeding`,
+        `relatedness` (kinship coefficient between first/last
+        selected individuals),
+        `relationship:[DEPTH]` (how the first/last selected
+        individuals are related), `help`. (The `familysearch` and
+        `template` operations - network/credentials and arbitrary
+        file writes - are not allowed here.)
+      params:
+        gedcom_file:
+          type: string
+          description: "Absolute path to the GEDCOM file to parse."
+          required: true
+        config_file:
+          type: string
+          description: "Absolute path to an optional arbaso.json calculator/style config file."
+          required: false
+        operations:
+          type: string
+          description: |
+            Space-separated list of operations, e.g.
+            "select:surname=Agirre,birth=1800:1850:Bizkaia summary" or
+            "select:ABCD-123 tree:7" or "select:ABCD-123 warnings:10"
+            or "select:ABCD-123 research:7" or "help".
+          required: true
+      constraints:
+        - "gedcom_file.startsWith('/')"
+        - "!gedcom_file.contains('..')"
+        - "gedcom_file.size() <= 500"
+        - "config_file.size() <= 500"
+        - "!config_file.contains('..')"
+        - "operations.size() <= 2000"
+        - "!operations.contains('familysearch')"
+        - "!operations.contains('template')"
+        - "!operations.contains(';') && !operations.contains('|') && !operations.contains('&') && !operations.contains('`') && !operations.contains('$') && !operations.contains('(') && !operations.contains(')') && !operations.contains('<') && !operations.contains('>')"
+      run:
+        timeout: "30s"
+        command: >
+          arbaso -i "{{ .gedcom_file }}"
+          {{ if .config_file }}-c "{{ .config_file }}"{{ end }}
+          {{ .operations }}
+
+    - name: "arbaso_help"
+      description: |
+        List the available warning and research codes, plus extra CLI
+        help, via `arbaso -i GEDCOM_FILE help`. A GEDCOM file is
+        required by the CLI even just to show this help.
+      params:
+        gedcom_file:
+          type: string
+          description: "Absolute path to a GEDCOM file (required by the CLI, even just for help)."
+          required: true
+      constraints:
+        - "gedcom_file.startsWith('/')"
+        - "!gedcom_file.contains('..')"
+        - "gedcom_file.size() <= 500"
+      run:
+        timeout: "15s"
+        command: "arbaso -i \"{{ .gedcom_file }}\" help"

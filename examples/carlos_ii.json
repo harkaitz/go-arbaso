@@ -1,0 +1,27 @@
+{
+    "GedFile": "carlos_ii.ged",
+    "FamilySearch": {
+        "Individuals": [
+            "PHYZ-MZ5"
+        ],
+        "Ascend": 20,
+        "Descend": 0,
+        "Marriage": true,
+        "NoPhotos": true
+    },
+    "DefaultIndividuals": ["PHYZ-MZ5"],
+    "Aliases": {
+        "CarlosII": "PHYZ-MZ5"
+    },
+    "Abreviations": {
+        "Maria": "Mª",
+        "María": "Mª",
+        "Jose": "J.",
+        "José": "J.",
+        "Josefa": "Jfª",
+        "Ygnacia": "Ygª",
+        "Ignacia": "Ygª",
+        "Ygnacio": "Yg.",
+        "Ignacio": "Yg."
+    }
+}
